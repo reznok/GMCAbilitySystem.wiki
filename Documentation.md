@@ -30,7 +30,7 @@ There are some differences that mostly surface at a deep technical level, mostly
 
 # Ability System Component
 
-The Ability System Component (GMC_AbilitySystemComponent) is required on any actor using GMAS. It is responsible for handling all communication between GMC and the GMAS. See the QuickStart guide for instructions on how to hook it into GMC.
+The Ability System Component (GMC_AbilitySystemComponent) is required on any actor using GMAS. It is responsible for handling all communication between GMC and the GMAS. It's also responsible for handling everything related to GMAS, such as ability activation or effect application. See the QuickStart guide for instructions on how to hook it into GMC.
 
 ## Properties
 
@@ -45,7 +45,27 @@ The Ability System Component (GMC_AbilitySystemComponent) is required on any act
 
 # Abilities
 
-Abilities are actions taken by the Actor. 
+Abilities are actions taken by the Actor. Jumping, sprinting, teleporting, etc. are all examples of abilities. GMAS Abilities allow for affecting movement directly from "outside" the GMC (it's all happening inside the GMC behind the scenes). This allows for completely isolating your ability logic inside an ability.
+
+This jump example functions very similarly to the GMC Demo jump, and shows how modifying movement from abilities can be done:  
+[Example Jump Ability](https://blueprintue.com/blueprint/y6h5rrsh/)
+
+## Properties
+**Ability Tag:** An ability tag to identify this ability. Not used for any logic. May be removed in the future.  
+  
+**Ability Cost:** An effect that is applied to an Ability as its cost. Cost can be checked with a `CanAffordAbiltiyCost` call that will ensure any affected attributes are >= 0 after the effect is applied. Cost is applied by the ability with a call to `CommitAbilityCost`.  
+  
+**Activation Required Tags:** GameplayTags that must be present in the owner's `ActiveTags` for the ability to activate. BeginAbility is not called if these tags are missing.  
+  
+**Activation Blocked Tags:** GameplayTags that must be not present in the owner's `ActiveTags` for the ability to activate. BeginAbility is not called if these tags are present.  
+  
+## Events
+**Event Begin Ability:** Called at the start of an Ability  
+  
+**Event Tick Ability:** An event that is called very move step. Can be used for things like applying movement while a key is held.  
+  
+**Event End Ability:** Called at the end of an ability. Good for cleaning up effects the the ability may have applied.  
+
 
 # Ability Effects
 
