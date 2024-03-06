@@ -82,15 +82,24 @@ Ability Effects can be blueprinted, allowing for easy re-use of Effects. They ca
 
 ### Properties
 
-**Is Instant:** Effect applies instantly and then ends immediately. Will not tick.
-**Negate Effect At End:** Reverse the effect attribute modifiers and granted tags when the effect is removed. Good for buffs/debuffs.
-**Delay:** Time before the effect applies any modifiers and tags.
-**Duration:** How long this effect should be active. 0 is infinite.
-**Period:** How often the effect should apply. Good for Damage Over Time effects.
-**Period Tick At Start:** Whether the periodic effect should apply immediately or only at the first periodic tick.
-**Granted Tags:** Tags applied to the ability controller's "Active Tags"
-**Granted Abilities:** Tags applied to ability controller's "Granted Abilities"
-**Must Have Tags:** Tags that must be present for the effect to be applied and maintained.
+**Is Instant:** Effect applies instantly and then ends immediately. Will not tick.  
+  
+**Negate Effect At End:** Reverse the effect attribute modifiers and granted tags when the effect is removed. Good for buffs/debuffs.  
+  
+**Delay:** Time before the effect applies any modifiers and tags.  
+  
+**Duration:** How long this effect should be active. 0 is infinite.  
+  
+**Period:** How often the effect should apply. Good for Damage Over Time effects.  
+  
+**Period Tick At Start:** Whether the periodic effect should apply immediately or only at the first periodic tick.  
+  
+**Granted Tags:** Tags applied to the ability controller's "Active Tags"  
+  
+**Granted Abilities:** Tags applied to ability controller's "Granted Abilities"  
+  
+**Must Have Tags:** Tags that must be present for the effect to be applied and maintained.  
+  
 **Must Not Have Tags:** Tags that must not be present for the effect to be applied and maintained.
 
 # Attributes
