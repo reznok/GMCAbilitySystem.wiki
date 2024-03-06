@@ -33,11 +33,10 @@ The Ability System Component (GMC_AbilitySystemComponent) is required on any act
 
 ## Properties
 
-### Foo
-
-
-
-
+**Attributes: ** Attributes that are defined via a Data Asset based on `GMCAttributesData`.
+**Starting Abilities: ** Abilities that the component will have Granted to it at the start. 
+**Starting Effects: ** Effects that the component will have applied to it at the start. These are applied on the server and replicated down to the client.
+** Ability Map: ** A Map of gameplay tags to Ability objects. This handles the association between the two; it's what lets the component know what ability to actually activate when you pass a tag to ActivateAbility. This allows for reusing the same tag for different abilities across different components. Ex: You may want `Ability.Jump` to use a different Ability for a Human than a Monster.
 
 
 # Abilities
@@ -47,6 +46,10 @@ Abilities are actions taken by the Actor.
 # Ability Effects
 
 # Attributes
+
+Attributes consist of an identifying tag (ie. Attribute.Health), a Value, and whether or not they are bound by GMC. Non bound Attributes **cannot** be used for prediction. Bound attributes can be used during GMC's MovementUpdate.
+
+At runtime, Attributes should only be altered via Effects. For example, if you wanted to remove 10 health, apply an Instant effect that modifies health. See Ability Effects for more details. 
 
 # Future Development
 
