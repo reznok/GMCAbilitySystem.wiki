@@ -14,7 +14,7 @@ GMAS functions very similarly to GAS. The following apply to both systems:
 
 * Everything is client predicted by default
 * Abilities are typically implemented via Blueprint
-* Attributes, Abilities, and Effects function are used very similarly
+* Attributes, Abilities, and Effects concepts are used very similarly
 * Attribute changes are handled via Effects
 * GameplayTags are used extensively
 
