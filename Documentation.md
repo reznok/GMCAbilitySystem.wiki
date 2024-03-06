@@ -33,10 +33,13 @@ The Ability System Component (GMC_AbilitySystemComponent) is required on any act
 
 ## Properties
 
-**Attributes: ** Attributes that are defined via a Data Asset based on `GMCAttributesData`.
-**Starting Abilities: ** Abilities that the component will have Granted to it at the start. 
-**Starting Effects: ** Effects that the component will have applied to it at the start. These are applied on the server and replicated down to the client.
-** Ability Map: ** A Map of gameplay tags to Ability objects. This handles the association between the two; it's what lets the component know what ability to actually activate when you pass a tag to ActivateAbility. This allows for reusing the same tag for different abilities across different components. Ex: You may want `Ability.Jump` to use a different Ability for a Human than a Monster.
+**Attributes:**  Attributes that are defined via a Data Asset based on `GMCAttributesData`.  
+  
+**Starting Abilities:** Abilities that the component will have Granted to it at the start.  
+  
+**Starting Effects:** Effects that the component will have applied to it at the start. These are applied on the server and replicated down to the client.  
+  
+**Ability Map:** A TMap of gameplay tags to Ability objects. This handles the association between the two; it's what lets the component know what ability to actually activate when you pass a tag to ActivateAbility. This allows for reusing the same tag for different abilities across different components. Ex: You may want `Ability.Jump` to use a different Ability for a Human than a Monster.
 
 
 # Abilities
