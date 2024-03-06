@@ -4,7 +4,7 @@ GMAS is built to make the process of adding Abilities to your game as easy and e
 
 Proper usage of this plugin requires understanding of how the GMC operates. Familiarize yourself with GMC and [its documentation](https://grimtec.net/gmcv2-doc-contents) before using GMAS.
 
-Some examples of abilities that are possible to add with GMAS:
+Some examples of abilities that are possible to create with GMAS:
 * [Sprinting with a stamina bar](https://forums.unrealengine.com/search?q=multiplayer%20sprint%20stamina)
 * Damage Over Time Effects (Burn baby, burn!)
 * Teleporting
