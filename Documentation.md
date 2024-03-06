@@ -16,12 +16,13 @@ GMAS functions very similarly to GAS. The following apply to both systems:
 * Abilities are typically implemented via Blueprint
 * Attributes, Abilities, and Effects concepts are used very similarly
 * Attribute changes are handled via Effects
-* GameplayTags are used extensively
+* GameplayTags are used extensively (Though
 
 
 There are some differences that mostly surface at a deep technical level, mostly around how data is passed through GMC. However, here are some surface level differences:
 
 * **No C++ needed** to get started! Everything functions through BP, but can be extended via C++.
+* Effect removal can be predicted
 * Periodic Effects can be predicted
 * Activating abilities is done purely through GameplayTags
 * GameplayEffects can be made dynamically at runtime. You can define an Effect spec on the fly.
