@@ -10,7 +10,7 @@ Some examples of abilities that are possible to create with GMAS:
 * Teleporting
 * Grappling Hook
 
-The GMCAbilitySystem is not officially affiliated with or supported by the General Movement Component or GRIMTEC. Don't ping GRIM on Discord for support on this plugin, he won't be able to help you
+**Usage requires a GMC License. The GMCAbilitySystem is not officially affiliated with or supported by the General Movement Component or GRIMTEC. Don't ping GRIM on Discord for support on this plugin, he won't be able to help you**
 
 # GAS Comparison
 
