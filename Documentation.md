@@ -20,7 +20,7 @@ GMAS functions very similarly to GAS. The following apply to both systems:
 * Abilities are typically implemented via Blueprint
 * Attributes, Abilities, and Effects concepts are used very similarly
 * Attribute changes are handled via Effects
-* GameplayTags are used extensively (Though
+* GameplayTags are used extensively
 
 
 There are some differences that mostly surface at a deep technical level, mostly around how data is passed through GMC. However, here are some surface level differences:
