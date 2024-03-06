@@ -95,6 +95,8 @@ Ability Effects can be blueprinted, allowing for easy re-use of Effects. They ca
 **Period:** How often the effect should apply. Good for Damage Over Time effects.  
   
 **Period Tick At Start:** Whether the periodic effect should apply immediately or only at the first periodic tick.  
+
+**Effect Tag:** An optional tag to associate with the effect. It makes it easier to debug, and also allows removal/access without a direct reference. 
   
 **Granted Tags:** Tags applied to the ability controller's "Active Tags"  
   
@@ -106,7 +108,7 @@ Ability Effects can be blueprinted, allowing for easy re-use of Effects. They ca
 
 # Attributes
 
-Attributes consist of an identifying tag (ie. Attribute.Health), a float Value, and whether or not they are bound by GMC. Non bound Attributes **cannot** be used for prediction. Bound attributes can be used during GMC's MovementUpdate.
+Attributes consist of an identifying tag (ie. Attribute.Health), a float Value, and whether or not they are bound by GMC. Non bound Attributes **cannot** be used for prediction and are replicated using Unreal's default replication. Bound attributes can be used during GMC's MovementUpdate.
 
 At runtime, Attributes should only be altered via Effects. For example, if you wanted to remove 10 health, apply an Instant effect that modifies health. See Ability Effects for more details. 
 
