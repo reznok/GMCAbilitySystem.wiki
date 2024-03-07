@@ -2,9 +2,10 @@ This Quick Start will step you through getting GMAS installed and building some 
 
 # Requirements
 
-1. GMCv2
-2. GMC Demo Project (Obtainable From Discord, Preferably Version 7b)
-3. GMAS (Git clone it into the Plugins directory)
+1. Unreal 5.3+ (Possibly 5.2)
+2. GMCv2
+3. GMC Demo Project (Obtainable From Discord, Preferably Version 7b)
+4. GMAS (Git clone it into the Plugins directory)
   
 At the time of writing, you must compile GMAS from source along side GMC. This is because GMAS includes a custom SyncType that must be built into GMC. This requires a minor edit to the GMCCore.  
   
@@ -40,6 +41,64 @@ Gen Simulation Tick
 Gen Prediction Tick
 ```
 
+Make sure to connect all of the event variables to the parent and ASC function calls.
+
 When it's done, it should look like:
-<img src="https://i.imgur.com/nUoIvOY.png"/>
+<img src="https://i.imgur.com/sUjn5O9.png"/>
+
+All hooked up! Go ahead and close the movement component, we won't be using it anymore.
+
+# Gameplay Tags
+
+GMAS uses [GameplayTags](https://docs.unrealengine.com/5.3/en-US/gameplay-framework-in-unreal-engine/) extensively to function. You can add Tags however you want to the project, but for now make sure you have the following two tags (prefixes matter):  
+```
+Ability.Jump
+Attribute.Stamina
+```
+The most straight forward way to add Tags is to go `Edit -> Project Settings -> GameplayTags -> Manage Gameplay Tags...` and press the green plus. However you add them, it should look like this when you're done:  
+<img src="https://i.imgur.com/cN9tU5P.png"/>
+
+# Attributes
+Attributes are managed in GMAS via a DataAsset. This allows for defining Attributes purely in Blueprint, no C++ required!  
+Create a new DataAsset Blueprint of type `GMCAttributes Data` and name it "Attributes":  
+
+<img src="https://i.imgur.com/MxGyAOF.png"/>  
+<img src="https://i.imgur.com/13TjDbU.png"/>
+  
+Open up the created DataAsset and add an element to the "AttributeData". Set the Tag to `Attribute.Stamina`, the default Value to 100, and keep GMCBound checked.  
+<img src="https://i.imgur.com/siL0r0p.png"/>  
+  
+In the CharacterBP, select the attached Ability Component. In the Details pane, under "GMC Ability System Component", add an element to the Attributes property. Set its value to the created Data Table.
+
+<img src="https://i.imgur.com/26hhdke.png"/>  
+  
+Hit Play in the Editor then tap the ' (single quote) button. A debug view should pop up that lists Stamina under your attributes.  
+<img src="https://i.imgur.com/w0Tjndt.png"/>
+
+
+# First Ability: Jump
+
+Create a new Blueprint of type GMCAbility and name it Jump:  
+<img src="https://i.imgur.com/NhcyGHl.png"/>
+
+Open it up, and you'll see an empty Event Graph. In the Details pane, set the Ability Tag to `Ability.Jump`. Ignore everything else in the Details pane for now.  
+<img src="https://i.imgur.com/5kggKww.png"/>  
+  
+In the event graph, add the `Event Begin Ability` node. This is triggered whenever an ability is activated, and is the main entry point to every ability. All this ability will do is add an Impulse in the Z direction to the MovementComponent. There is a helper method to get the movement component. Setup the ability to look like:  
+<img src="https://i.imgur.com/ZyspMCN.png"/>  
+Make sure that VelChange is True and that the EndAbility node is called. Close the ability, it's done.  
+  
+Now we need to hook the ability up to the ASC. Open up the CharacterBP, and select the attached `GMC_AbilitySystem` component. In the Details pane, under "GMC Ability System Component", the following needs to be set:  
+* Add `Ability.Jump` to "Starting Abilities"
+* Add a new Element to the "Ability Map". Key: `Ability.Jump`, Value: `Jump`
+
+<img src="https://i.imgur.com/Us7n5po.png"/>
+
+Abilities can only be used if they have been granted to the ASC, either through effects or by setting them as Starting Abilities. The Ability Map is then used to link tags to actual abilities for the component.
+
+
+
+
+
+
 
