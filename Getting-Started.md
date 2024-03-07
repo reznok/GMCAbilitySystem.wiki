@@ -99,7 +99,24 @@ Abilities can only be used if they have been granted to the ASC, either through 
 Finally, add an "ActivateAbility" call on the Ability System Component on the "IA_TPJump" input Started event. Set the Ability Tag to `Ability.Jump`.  
 <img src="https://i.imgur.com/yomXoGA.png"/>  
   
-If everything is set up correctly, you should now be able to jump using the spacebar!
+If everything is set up correctly, you should now be able to jump using the spacebar! You'll be able to jump while in the air; we'll fix this later when we add a cost.
+
+# Adding An Ability Cost
+
+Time to make the Jump cost some stamina! Similar to GAS, Ability Costs are done via Effects. An Effect is what is used to modify attributes. So we need to make an Effect that will subtract some stamina.  
+  
+Create a new GMCAbilityEffect BP, name it JumpCost, and open it up:  
+<img src="https://i.imgur.com/bRy5xn8.png"/>  
+
+Under the details pane, expand `GMCAbility Effect -> Effect Data`. Every property can be hovered for details about it. Uncheck "Negate Effect At End". Add an element to "Modifiers" at the bottom. Set the modifier's "AttributeTag" to be `Attribute.Stamina`, and the "Value" to be -5. The value is negative because we want to apply a -5 delta change to the stamina.  
+  
+<img src="https://i.imgur.com/Fw8WbR4.png"/>  
+  
+Open up the Jump ability again. Immediately after the "Begin Ability" node, add a "Commit Ability Cost" node. Also let's add a check to make sure we're on the ground by using the "IsMovingOnGround" check from our MovementComponent. Then, under the `Class Defaults->Details`, set the AbilityCost to our newly created JumpCost effect.  
+<img src="https://i.imgur.com/BeVwaPR.png"/>  
+<img src="https://i.imgur.com/FLHIcif.png"/>  
+  
+Compile and run the game. Press the ' (single quote) button to bring up the debug and start jumping. You should see Stamina go down by 5 every time you jump!
 
 
 
