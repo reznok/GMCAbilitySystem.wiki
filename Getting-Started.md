@@ -46,7 +46,7 @@ Make sure to connect all of the event variables to the parent and ASC function c
 When it's done, it should look like:
 <img src="https://i.imgur.com/sUjn5O9.png"/>
 
-All hooked up! Go ahead and close the movement component, we won't be using it anymore.
+All hooked up! Go ahead and close the movement component for now.
 
 # Gameplay Tags
 
@@ -117,6 +117,37 @@ Open up the Jump ability again. Immediately after the "Begin Ability" node, add 
 <img src="https://i.imgur.com/FLHIcif.png"/>  
   
 Compile and run the game. Press the ' (single quote) button to bring up the debug and start jumping. You should see Stamina go down by 5 every time you jump!
+
+# Second Ability: Sprint
+
+Time to add a slightly more complex ability: Sprinting. First, add the following two GameplayTags to the project:
+```
+Ability.Sprint
+Attribute.MoveSpeed
+```
+
+Modify the Attributes Data Asset to include the new MoveSpeed Attribute and give it a value of 800:  
+<img src="https://i.imgur.com/5EqQWEA.png"/>
+
+Now we need to configure our Movement Component to use the new MoveSpeed Attribute. Open up the MovementComponentBP and add a new node for "Event Movement Update". Similar to normal GMC usage, we're going to set the MaxDesiredSpeed, but we're going to get the MoveSpeed Attribute value from our ability system component:  
+<img src="https://i.imgur.com/kgJIKE3.png"/>  
+  
+Next, create a new GMCAbilityEffect named "SprintSpeedBuff". Configure it like so:  
+<img src="https://i.imgur.com/W7GD7k8.png"/>  
+Ensure that "Negate Effect At End" is checked and "IsInstant" is not checked.  
+  
+Now make a GMCAbility named "Sprint". In it, add a call to "Apply Ability Effect" where the SprintSpeedBuff Effect is applied to the ability owner's Ability Component. Then use an AbilityTask to wait until the input key is released and then end the ability. Finally, add an event node for "Event End Ability" that gets called when an ability ends. In this event, remove the SprintSpeedBuff Effect that was added.
+
+<img src="https://i.imgur.com/l9l9Trt.png" />
+
+Now to tie this ability into the Ability System Component. Back on the CharacterBP, select the Ability Component and add the `Ability.Sprint` tag to "Starting Abilities", and a mapping between the tag and ability into the "AbilityMap".  
+<img src="https://i.imgur.com/XrevLd7.png"/>  
+  
+Then hook up the "IA_TPSprint" Started Event to Activate the ability. Make sure to connect the "Input Action" pin from the Event to the Ability, it's used for the "Wait For Input Key Release" task.  
+<img src=""/>
+
+
+
 
 
 
