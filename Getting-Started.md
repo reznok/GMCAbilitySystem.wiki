@@ -1,4 +1,4 @@
-This Getting Started guide will step you through getting GMAS installed and building a basic Jump and Sprint ability. It will rip out the existing Jump and Sprint in the GMC and replace them with abilities! 
+This Getting Started guide will step you through getting GMAS installed and building a basic Jump and Sprint ability, entirely in blueprint. It will rip out the existing Jump and Sprint in the GMC and replace them with abilities! 
 
 Here's a video of what it will look like at the end:  
 [https://youtu.be/TNBCL5saAW0](https://youtu.be/TNBCL5saAW0)
