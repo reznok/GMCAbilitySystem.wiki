@@ -1,4 +1,4 @@
-This Quick Start will step you through getting GMAS installed and building some basic abilities.
+This Getting Started guide will step you through getting GMAS installed and building some basic abilities. 
 
 # Requirements
 
@@ -92,9 +92,15 @@ Now we need to hook the ability up to the ASC. Open up the CharacterBP, and sele
 * Add `Ability.Jump` to "Starting Abilities"
 * Add a new Element to the "Ability Map". Key: `Ability.Jump`, Value: `Jump`
 
-<img src="https://i.imgur.com/Us7n5po.png"/>
+<img src="https://i.imgur.com/tMg2tVH.png"/>
 
-Abilities can only be used if they have been granted to the ASC, either through effects or by setting them as Starting Abilities. The Ability Map is then used to link tags to actual abilities for the component.
+Abilities can only be used if they have been granted to the ASC, either through effects or by setting them as Starting Abilities. The Ability Map is used to link tags to actual abilities on the component.
+  
+Finally, add an "ActivateAbility" call on the Ability System Component on the "IA_TPJump" input Started event. Set the Ability Tag to `Ability.Jump`.  
+<img src="https://i.imgur.com/yomXoGA.png"/>  
+  
+If everything is set up correctly, you should now be able to jump using the spacebar!
+
 
 
 
