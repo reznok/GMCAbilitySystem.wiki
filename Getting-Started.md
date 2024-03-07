@@ -144,7 +144,8 @@ Now to tie this ability into the Ability System Component. Back on the Character
 <img src="https://i.imgur.com/XrevLd7.png"/>  
   
 Then hook up the "IA_TPSprint" Started Event to Activate the ability. Make sure to connect the "Input Action" pin from the Event to the Ability, it's used for the "Wait For Input Key Release" task.  
-<img src=""/>
+<img src="https://i.imgur.com/cMRMCD4.png"/>  
+Hit Play, and you should be able to sprint with Left Shift! Check the debug info (single quote) to see the attributes change and the effects get applied.
 
 
 
