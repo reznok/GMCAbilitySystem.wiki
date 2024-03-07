@@ -5,7 +5,7 @@ This Getting Started guide will step you through getting GMAS installed and buil
 1. Unreal 5.3+ (Possibly 5.2)
 2. GMCv2
 3. GMC Demo Project (Obtainable From Discord, Preferably Version 7b)
-4. GMAS (Git clone it into the Plugins directory)
+4. GMC Ability System (aka GMAS, Git clone it into the Plugins directory)
   
 At the time of writing, you must compile GMAS from source along side GMC. This is because GMAS includes a custom SyncType that must be built into GMC. This requires a minor edit to the GMCCore.  
   
