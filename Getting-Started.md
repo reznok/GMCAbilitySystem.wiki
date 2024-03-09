@@ -24,7 +24,7 @@ GMCAbilitySystemTypesInclude
 If everything compiles and the editor launches, you should be good to go!
 
 "But you said no C++!"  
-Technically you're adding C# :)
+Technically you're modifying C# :)
 
 # Hooking Up The Ability System Component (ASC)
 
