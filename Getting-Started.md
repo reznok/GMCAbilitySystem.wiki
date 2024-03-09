@@ -101,7 +101,7 @@ Now we need to hook the ability up to the ASC. Open up the CharacterBP, and sele
 
 Abilities can only be used if they have been granted to the ASC, either through effects or by setting them as Starting Abilities. The Ability Map is used to link tags to actual abilities on the component.
   
-Finally, add an "ActivateAbility" call on the Ability System Component on the "IA_TPJump" input Started event. Set the Ability Tag to `Ability.Jump`.  
+Finally, in the CharacterBP, add an "ActivateAbility" call on the Ability System Component on the "IA_TPJump" input Started event. Set the Ability Tag to `Ability.Jump`.  
 <img src="https://i.imgur.com/yomXoGA.png"/>  
   
 If everything is set up correctly, you should now be able to jump using the spacebar! You'll be able to jump while in the air; we'll fix this later when we add a cost.
