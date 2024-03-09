@@ -8,7 +8,7 @@ Here's a video of what it will look like at the end:
 1. Unreal 5.3+ (Possibly 5.2)
 2. GMCv2
 3. \* GMC Demo Project (Obtainable From Discord, Preferably Version 7b)
-4. GMC Ability System (aka GMAS, Git clone it into the Plugins directory)
+4. GMC Ability System
   
 \* Only needed if you want to follow this entire guide. Not necessary for standard usage. 
 
