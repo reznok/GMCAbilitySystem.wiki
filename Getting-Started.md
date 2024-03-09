@@ -12,9 +12,8 @@ Here's a video of what it will look like at the end:
   
 \* Only needed if you want to follow this entire guide. Not necessary for standard usage. 
 
-At the time of writing, you must compile GMAS from source along side GMC. This is because GMAS includes a custom SyncType that must be built into GMC. This requires a minor edit to the GMCCore. If FInstancedStruct is added to GMCCore, this will not longer be required.  
+At the time of writing, you must compile GMAS from source along side GMC. This is because GMAS includes a custom SyncType that must be built into GMC. This requires a very minor edit to GMCCore.
 
-  
 In `GMCCore.Build.cs`, inside the GMC Plugin, add the following two modules to the `PublicDependencyModuleNames`:  
 ```
 StructUtils
