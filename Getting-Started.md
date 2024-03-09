@@ -21,7 +21,7 @@ StructUtils
 GMCAbilitySystemTypesInclude
 ```
 
-If everything compiles and the editor launches, you should be good to go!
+Compile, you should be good to go!
 
 "But you said no C++!"  
 Technically you're modifying C# :)
