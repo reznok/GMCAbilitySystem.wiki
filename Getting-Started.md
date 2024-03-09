@@ -20,7 +20,7 @@ StructUtils
 GMCAbilitySystemTypesInclude
 ```
 
-Compile, you should be good to go!
+Compile, and you should be good to go!
 
 "But you said no C++!"  
 Technically you're modifying C# :)
