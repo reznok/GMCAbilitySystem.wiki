@@ -12,19 +12,6 @@ Here's a video of what it will look like at the end:
   
 \* Only needed if you want to follow this entire guide. Not necessary for standard usage. 
 
-At the time of writing, you must compile GMAS from source along side GMC. This is because GMAS includes a custom SyncType that must be built into GMC. This requires a very minor edit to GMCCore.
-
-In `GMCCore.Build.cs`, inside the GMC Plugin, add the following two modules to the `PublicDependencyModuleNames`:  
-```
-StructUtils
-GMCAbilitySystemTypesInclude
-```
-
-Compile, and you should be good to go!
-
-"But you said no C++!"  
-Technically you're modifying C# :)
-
 # Hooking Up The Ability System Component (ASC)
 
 For this guide, we will be using the `BP_TPCharacter` and `BP_TPMovement` blueprints located inside `GMCv2 BaseCharacters Content`. You can either use them directly, or make a copies. Make sure to update the BP_GameMode Default Pawn if you make a copy. These will be referred to as the CharacterBP and MovementComponentBP.  
